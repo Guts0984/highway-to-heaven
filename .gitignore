@@ -1,0 +1,9 @@
+# Copyrighted book, local reference only
+docs/books/
+
+# Secrets
+.env
+.env.*
+!.env.example
+
+node_modules/

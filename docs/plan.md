@@ -1,0 +1,101 @@
+# Plan
+
+The one place to see what we build, in which order, and where we are now.
+
+## The app
+
+Highway to Heaven (HTH) is a made-up airport. Its website sells tickets for many airlines, shows live flights and helps passengers.
+
+| Part         | What it does                                  |
+| ------------ | --------------------------------------------- |
+| **Web**      | The pages, for passengers and staff. Next.js  |
+| **API**      | Checks every rule. NestJS, runs as two copies |
+| **Postgres** | Keeps all the data and has the final word     |
+| **Redis**    | Jobs, cache and live updates                  |
+| **Worker**   | PDFs, emails and timers                       |
+
+| Question                     | Read             |
+| ---------------------------- | ---------------- |
+| What did we decide?          | [Decisions]      |
+| What happens in the airport? | [Event storming] |
+| What does each word mean?    | [Language]       |
+| How is the code split up?    | [Architecture]   |
+| What do we store?            | [Tables]         |
+
+## Where we are now
+
+Nothing is built yet, only planned.
+
+The owner approved [F1], setup and login, on December 27, 2026.
+
+**Next step:** F1.1, folders and Docker.
+
+"F1.1" means feature 1, step 1. The steps are listed in each feature's plan.
+
+## Features
+
+| Plan | Feature               | Needs      | Status     |
+| ---- | --------------------- | ---------- | ---------- |
+| [F1] | Setup and login       | none       | Approved   |
+| [F2] | Flights and board     | F1         | To approve |
+| [F3] | Search and hold       | F2         | To approve |
+| [F4] | Payment and ticket    | F3         | To approve |
+| [F5] | Cancel and refund     | F4         | To approve |
+| [F6] | Check-in and boarding | F4         | To approve |
+| [F7] | Waitlist              | F3, F4, F5 | To approve |
+| [F8] | Support chat          | F1, F4     | To approve |
+
+Status goes: To approve → Approved → In progress → Done.
+
+### What each one gives
+
+- **F1:** Docker, deploy, outbox, emails, accounts and roles.
+- **F2:** Schedules, flights, simulation clock, live board.
+- **F3:** Search, prices, seat map, 15-minute hold.
+- **F4:** Payment, booking, PDF ticket by email.
+- **F5:** Refunds, airline cancellations, deleting an account.
+- **F6:** Seats, QR boarding pass, gate scanner.
+- **F7:** Freed seats go to the next person in line.
+- **F8:** AI answers, a human takes over.
+
+**Tier 2** starts when F1 to F8 are done, and gets its plans then: virtual queue, payouts and finance, lounges, parking, GraphQL, Grafana, real emails.
+
+## Working in steps
+
+Each plan has a list of steps, for example F4.1 to F4.9. One session does one step.
+
+```text
+You write: continue F4
+        ↓
+Claude reads the plan and does the next open step
+        ↓
+Tests pass, and the step is marked as Done
+        ↓
+You commit and clear the session
+        ↓
+Again, until the feature is done
+```
+
+| You write       | Claude does                         |
+| --------------- | ----------------------------------- |
+| `continue F4`   | The next open step of F4            |
+| `continue F4.6` | That step, if earlier ones are done |
+| `continue`      | The step under "Where we are now"      |
+
+- **Claude's step:** builds it with tests, then marks it done.
+- **Owner's step:** Claude explains the task and writes failing tests. You write the code, Claude reviews it. It is done when the tests pass and the review is fixed.
+- **A step stopped halfway:** its mark says `Started`, and a note under the table says what is left.
+
+[Decisions]: decisions.md
+[Event storming]: event-storming.md
+[Language]: ubiquitous-language.md
+[Architecture]: architecture.md
+[Tables]: erd.md
+[F1]: plans/01-setup-and-login.md
+[F2]: plans/02-flights-and-board.md
+[F3]: plans/03-search-and-hold.md
+[F4]: plans/04-payment-and-ticket.md
+[F5]: plans/05-cancel-and-refund.md
+[F6]: plans/06-check-in-and-boarding.md
+[F7]: plans/07-waitlist.md
+[F8]: plans/08-support-chat.md
