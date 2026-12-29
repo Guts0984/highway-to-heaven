@@ -7,3 +7,10 @@ docs/books/
 !.env.example
 
 node_modules/
+
+dist/
+.next/
+.turbo/
+*.tsbuildinfo
+next-env.d.ts
+coverage/

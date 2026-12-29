@@ -238,4 +238,4 @@ Build the card form with React Hook Form: validation, the "Pay" button, and the 
 - [ ] The page and email work in English and Ukrainian
 - [ ] The logs of a test payment contain no card number
 - [ ] Wiping Redis right after paying still delivers the email
-- [ ] It works on `litachok.portfoliostore.net`
+- [ ] It works on `hth.portfoliostore.net`

@@ -24,26 +24,24 @@ Highway to Heaven (HTH) is a made-up airport. Its website sells tickets for many
 
 ## Where we are now
 
-Nothing is built yet, only planned.
+[F1], setup and login, is being built. F1.1 is done: `docker compose up` starts an almost empty site at `http://localhost:8080`. The commands are in the [README](../README.md).
 
-The owner approved [F1], setup and login, on December 27, 2026.
-
-**Next step:** F1.1, folders and Docker.
+**Next step:** F1.2, CI and the first deploy.
 
 "F1.1" means feature 1, step 1. The steps are listed in each feature's plan.
 
 ## Features
 
-| Plan | Feature               | Needs      | Status     |
-| ---- | --------------------- | ---------- | ---------- |
-| [F1] | Setup and login       | none       | Approved   |
-| [F2] | Flights and board     | F1         | To approve |
-| [F3] | Search and hold       | F2         | To approve |
-| [F4] | Payment and ticket    | F3         | To approve |
-| [F5] | Cancel and refund     | F4         | To approve |
-| [F6] | Check-in and boarding | F4         | To approve |
-| [F7] | Waitlist              | F3, F4, F5 | To approve |
-| [F8] | Support chat          | F1, F4     | To approve |
+| Plan | Feature               | Needs      | Status      |
+| ---- | --------------------- | ---------- | ----------- |
+| [F1] | Setup and login       | none       | In progress |
+| [F2] | Flights and board     | F1         | To approve  |
+| [F3] | Search and hold       | F2         | To approve  |
+| [F4] | Payment and ticket    | F3         | To approve  |
+| [F5] | Cancel and refund     | F4         | To approve  |
+| [F6] | Check-in and boarding | F4         | To approve  |
+| [F7] | Waitlist              | F3, F4, F5 | To approve  |
+| [F8] | Support chat          | F1, F4     | To approve  |
 
 Status goes: To approve → Approved → In progress → Done.
 

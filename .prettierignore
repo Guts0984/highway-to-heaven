@@ -1,0 +1,7 @@
+.claude/
+docs/
+dist/
+.next/
+pnpm-lock.yaml
+packages/backend-core/migrations/
+CLAUDE.md

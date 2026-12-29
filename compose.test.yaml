@@ -1,0 +1,18 @@
+name: hth-test
+
+services:
+  postgres:
+    extends: { file: compose.base.yaml, service: postgres }
+    environment:
+      POSTGRES_USER: hth_test
+      POSTGRES_PASSWORD: hth_test
+      POSTGRES_DB: hth_test
+    command: ['postgres', '-c', 'fsync=off', '-c', 'full_page_writes=off']
+    tmpfs: [/var/lib/postgresql]
+    ports: ['127.0.0.1:55432:5432']
+
+  redis:
+    extends: { file: compose.base.yaml, service: redis }
+    command: ['redis-server', '--save', '', '--appendonly', 'no']
+    tmpfs: [/data]
+    ports: ['127.0.0.1:56379:6379']

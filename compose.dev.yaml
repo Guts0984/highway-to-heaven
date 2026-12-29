@@ -1,0 +1,97 @@
+x-api-image: &api-image
+  image: hth-api:dev
+  pull_policy: build
+  build: { context: ., dockerfile: apps/api/Dockerfile, target: dev }
+
+x-restart: &restart
+  restart: unless-stopped
+  init: true
+
+services:
+  postgres:
+    <<: *restart
+    environment:
+      POSTGRES_USER: hth
+      POSTGRES_PASSWORD: hth
+      POSTGRES_DB: hth
+    volumes: ['postgres-data:/var/lib/postgresql']
+
+  redis:
+    <<: *restart
+
+  minio:
+    <<: *restart
+    environment:
+      MINIO_ROOT_USER: hth
+      MINIO_ROOT_PASSWORD: hth-local-only
+    volumes: ['minio-data:/data']
+
+  mailpit:
+    <<: *restart
+    ports: ['127.0.0.1:8025:8025']
+
+  migrate:
+    <<: *api-image
+    working_dir: /app/packages/backend-core
+    command: ['sh', '-c', 'pnpm build && node dist/database/migrate.js']
+    environment: &database
+      DATABASE_URL: postgres://hth:hth@postgres:5432/hth
+    volumes: &backend-core
+      - ./packages/backend-core/src:/app/packages/backend-core/src:ro
+      - ./packages/backend-core/migrations:/app/packages/backend-core/migrations:ro
+
+  seed:
+    <<: *api-image
+    working_dir: /app/packages/backend-core
+    command: ['sh', '-c', 'pnpm build && node dist/database/seed.js']
+    environment: *database
+    volumes: *backend-core
+
+  api:
+    <<: [*api-image, *restart]
+    environment:
+      DATABASE_URL: postgres://hth:hth@postgres:5432/hth
+      REDIS_URL: redis://redis:6379
+    volumes:
+      - ./apps/api/src:/app/apps/api/src:ro
+      - ./packages/backend-core/src:/app/packages/backend-core/src:ro
+      - ./packages/contracts/src:/app/packages/contracts/src:ro
+
+  worker:
+    <<: *restart
+    image: hth-worker:dev
+    pull_policy: build
+    build: { context: ., dockerfile: apps/worker/Dockerfile, target: dev }
+    environment:
+      DATABASE_URL: postgres://hth:hth@postgres:5432/hth
+      REDIS_URL: redis://redis:6379
+    volumes:
+      - ./apps/worker/src:/app/apps/worker/src:ro
+      - ./packages/backend-core/src:/app/packages/backend-core/src:ro
+      - ./packages/contracts/src:/app/packages/contracts/src:ro
+
+  web:
+    <<: *restart
+    image: hth-web:dev
+    pull_policy: build
+    build: { context: ., dockerfile: apps/web/Dockerfile, target: dev }
+    volumes:
+      - ./apps/web/app:/app/apps/web/app:ro
+      - ./apps/web/src:/app/apps/web/src:ro
+      - ./packages/contracts/src:/app/packages/contracts/src:ro
+
+  nginx:
+    <<: *restart
+    ports: ['127.0.0.1:8080:80']
+    volumes: ['./infra/nginx:/etc/nginx/conf.d:ro']
+
+  ollama:
+    <<: *restart
+    image: ollama/ollama:0.40.26
+    profiles: [ollama]
+    volumes: ['ollama-data:/root/.ollama']
+
+volumes:
+  postgres-data:
+  minio-data:
+  ollama-data:

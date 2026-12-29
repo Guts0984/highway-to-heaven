@@ -131,12 +131,12 @@ One person can have several roles. Staff join by email invite only.
 - **Frontend:** Next.js 16, Feature-Sliced Design, TanStack Query, React Hook Form, Tailwind, next-intl
 - **API:** REST, client generated from OpenAPI
 - **Data:** Postgres with Drizzle decides. Redis runs jobs, cache and live messages
-- **Files, email:** MinIO, Mailpit. MinIO gets no free updates any more, so it stays on one exact version and can't be reached from the internet
+- **Files, email:** MinIO, Mailpit. MinIO no longer publishes its own free images, so we use the build from Chainguard, on one exact version, and it can't be reached from the internet
 - **AI:** Gemini free tier, then Ollama (local only), then a human
 - **Login:** Built by us for practice, not a ready library. 15-minute access token, refresh token stored hashed in Postgres
 - **Login safety:** Requests from other websites are refused. Demo accounts can't invite staff, change roles, change their login or open Bull Board. Details in [F1](plans/01-setup-and-login.md#6-login)
 - **Tests:** Vitest, real Postgres and Redis, Playwright
-- **Hosting:** Own server with Coolify, `litachok.portfoliostore.net`, GitHub Actions. A deploy may take our site offline for a short time, but never the other sites on the server
+- **Hosting:** Own server with Coolify, `hth.portfoliostore.net`, GitHub Actions. A deploy may take our site offline for a short time, but never the other sites on the server
 
 **Versions:** pinned to a major (`^16.0.0`), exact ones come from the lockfile. Drizzle is still 0.x, so it is pinned to a minor (`~0.45.0`).
 

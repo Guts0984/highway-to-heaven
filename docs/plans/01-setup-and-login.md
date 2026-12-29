@@ -24,6 +24,8 @@ packages/
   contracts        names and schemas all apps share
   backend-core     code shared by api and worker
   config           shared settings
+infra/             nginx and Docker helpers
+tests/             setup for integration tests
 docs/
 ```
 
@@ -192,7 +194,7 @@ the old refresh cookie no longer works
 
 A finished step gets **Done** at the end of its line.
 
-- **F1.1** Claude: folders, Docker, hot reload, test setup
+- **F1.1** Claude: folders, Docker, hot reload, test setup. **Done**
 - **F1.2** Claude: CI and the first deploy of an almost empty app
 - **F1.3** Claude: base, part 1: settings, errors, logs, health
 - **F1.4** Claude: base, part 2: outbox, email job, audit log, rate limits
@@ -248,7 +250,7 @@ The sign-up form shows the pattern.
 ## 12. Done when
 
 - [ ] A fresh clone starts with `docker compose up`
-- [ ] Changing a file in web, api or worker shows up without a restart
+- [x] Changing a file in web, api or worker shows up without a restart
 - [ ] A push to `main` is online without manual steps
-- [ ] You can log in at `litachok.portfoliostore.net`
+- [ ] You can log in at `hth.portfoliostore.net`
 - [ ] The other sites on the server work as before

@@ -48,7 +48,12 @@ The owner clears the session after every step, so the files must hold everything
 
 **Start**
 
-1. Read `docs/plan.md`, then that feature's plan, and only the other docs the step needs.
+1. Read `docs/plan.md`, then that feature's plan. Then read what the step touches:
+   - backend code or Docker: `docs/architecture.md`
+   - tables or migrations: `docs/erd.md`
+   - events, or what happens after something: `docs/event-storming.md`
+   - naming anything new: `docs/ubiquitous-language.md`
+   - limits, cache times, roles, emails or versions: `docs/decisions.md`
 2. Check the code against the steps marked `Done`. If they disagree, say so before building.
 3. Stop and ask if the plan isn't approved, a feature it needs isn't done, or an open proposal in `docs/decisions.md` affects the step.
 4. Do that one step only.

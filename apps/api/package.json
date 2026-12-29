@@ -1,0 +1,34 @@
+{
+  "name": "@hth/api",
+  "version": "0.0.0",
+  "private": true,
+  "type": "module",
+  "files": [
+    "dist"
+  ],
+  "scripts": {
+    "build": "tsc -b",
+    "dev": "tsc -b && concurrently --kill-others --raw \"tsc -b --watch --watchFile fixedPollingInterval --watchDirectory fixedPollingInterval --preserveWatchOutput\" \"node --watch --watch-preserve-output --enable-source-maps dist/main.js\"",
+    "start": "node --enable-source-maps dist/main.js",
+    "typecheck": "tsc --noEmit",
+    "lint": "eslint ."
+  },
+  "dependencies": {
+    "@hth/backend-core": "workspace:*",
+    "@hth/contracts": "workspace:*",
+    "@nestjs/common": "^12.0.0",
+    "@nestjs/core": "^12.0.0",
+    "@nestjs/platform-express": "^12.0.0",
+    "reflect-metadata": "~0.2.0",
+    "rxjs": "^7.0.0",
+    "zod": "^4.0.0"
+  },
+  "devDependencies": {
+    "@hth/config": "workspace:*",
+    "@nestjs/testing": "^12.0.0",
+    "@types/node": "^24.0.0",
+    "concurrently": "^10.0.0",
+    "eslint": "^10.0.0",
+    "typescript": "^6.0.0"
+  }
+}
