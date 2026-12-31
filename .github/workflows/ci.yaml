@@ -1,0 +1,102 @@
+name: CI
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+
+permissions:
+  contents: read
+
+jobs:
+  check:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v7
+      - uses: pnpm/action-setup@v6
+      - uses: actions/setup-node@v7
+        with: { node-version: 24, cache: pnpm }
+      - run: pnpm install --frozen-lockfile
+      - run: pnpm format:check
+      - run: pnpm lint
+      - run: pnpm typecheck
+      - run: pnpm test
+
+  integration:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v7
+      - uses: pnpm/action-setup@v6
+      - uses: actions/setup-node@v7
+        with: { node-version: 24, cache: pnpm }
+      - run: pnpm install --frozen-lockfile
+      - run: pnpm test:integration
+
+  image:
+    needs: [check, integration]
+    if: github.event_name == 'push'
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    permissions:
+      contents: read
+      packages: write
+    strategy:
+      matrix:
+        include:
+          - { name: api, dockerfile: apps/api/Dockerfile }
+          - { name: worker, dockerfile: apps/worker/Dockerfile }
+          - { name: web, dockerfile: apps/web/Dockerfile }
+          - { name: nginx, dockerfile: infra/nginx/Dockerfile }
+    steps:
+      - uses: actions/checkout@v7
+      - uses: docker/setup-buildx-action@v4
+      - uses: docker/login-action@v4
+        with:
+          registry: ghcr.io
+          username: ${{ github.actor }}
+          password: ${{ secrets.GITHUB_TOKEN }}
+      - uses: docker/build-push-action@v7
+        with:
+          context: .
+          file: ${{ matrix.dockerfile }}
+          push: true
+          tags: ghcr.io/guts0984/hth-${{ matrix.name }}:${{ github.sha }}
+          build-args: ${{ matrix.name == 'nginx' && format('VERSION={0}', github.sha) || '' }}
+          labels: org.opencontainers.image.source=https://github.com/${{ github.repository }}
+          cache-from: type=gha,scope=${{ matrix.name }}
+          cache-to: type=gha,scope=${{ matrix.name }},mode=max
+
+  deploy:
+    needs: image
+    if: vars.DEPLOY_ENABLED == 'true'
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    concurrency: deploy
+    env:
+      SITE: https://hth.portfoliostore.net
+    steps:
+      # The log is public, so it shows only the status code, never the server's address.
+      - name: Ask Coolify to deploy
+        env:
+          COOLIFY_WEBHOOK: ${{ secrets.COOLIFY_WEBHOOK }}
+          COOLIFY_TOKEN: ${{ secrets.COOLIFY_TOKEN }}
+        run: |
+          status=$(curl --silent --max-time 30 --output /dev/null --write-out '%{http_code}' \
+            --request POST --header "Authorization: Bearer $COOLIFY_TOKEN" "$COOLIFY_WEBHOOK") || true
+          echo "Coolify answered $status"
+          test "$status" = 200
+
+      - name: Wait until this version is online
+        run: |
+          for _ in $(seq 60); do
+            online=$(curl --silent --max-time 5 "$SITE/version" || true)
+            if [ "$online" = "$GITHUB_SHA" ]; then
+              curl --silent --fail --max-time 5 "$SITE/api/health"
+              exit 0
+            fi
+            sleep 10
+          done
+          echo "$GITHUB_SHA is not online after 10 minutes. See the deployment log in Coolify."
+          exit 1

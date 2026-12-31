@@ -38,6 +38,7 @@ docs/
 - `compose.dev.yaml`: your computer, with hot reload.
 - `compose.test.yaml`: tests. Own project, own Postgres and Redis, kept in memory.
 - `compose.prod.yaml`: the server. Ready-made images, memory and CPU limits.
+- `compose.coolify.yaml`: what Coolify reads. It loads the base and the server file.
 
 **The start order**
 
@@ -48,7 +49,7 @@ migrate    creates the tables, runs once
         ↓
 seed       adds demo data, only if empty
         ↓
-api (two copies) and worker start
+api-1, api-2 and worker start
         ↓
 nginx      opens the door, web is behind it too
 ```
@@ -78,7 +79,7 @@ Coolify starts them on the server
 - Only the `main` branch is deployed.
 - Migrations run before the new version starts.
 - **Our** site may be offline for a short time, because Coolify stops the old version first.
-- If the new version is broken, the owner starts the previous one again in Coolify. Its images are still stored. Claude writes the exact steps in F1.2.
+- If the new version is broken, the owner starts the previous one again in Coolify. Its images are still stored. The steps are in [Deploy](../deploy.md#go-back-to-an-older-version).
 - A migration must also work with the previous version of the code. Otherwise going back would break the site.
 
 **The server**
@@ -98,9 +99,9 @@ Coolify starts them on the server
 
 - The DNS record for `hth.portfoliostore.net`.
 - The new app in Coolify.
-- The secrets in GitHub and Coolify.
+- The secrets in GitHub.
 
-Claude writes the exact steps.
+The exact steps are in [Deploy](../deploy.md#set-up-once).
 
 ## 5. The base every feature uses
 
@@ -195,7 +196,7 @@ the old refresh cookie no longer works
 A finished step gets **Done** at the end of its line.
 
 - **F1.1** Claude: folders, Docker, hot reload, test setup. **Done**
-- **F1.2** Claude: CI and the first deploy of an almost empty app
+- **F1.2** Claude: CI and the first deploy of an almost empty app. **Started**
 - **F1.3** Claude: base, part 1: settings, errors, logs, health
 - **F1.4** Claude: base, part 2: outbox, email job, audit log, rate limits
 - **F1.5** **Owner, task A:** `Money`
@@ -205,6 +206,8 @@ A finished step gets **Done** at the end of its line.
 - **F1.9** Claude: log out, verify email, reset password, accept invite, demo login buttons
 - **F1.10** Claude: hooks for format, forbidden imports, type check
 - **F1.11** Both: e2e test, review, deploy
+
+**What is left of F1.2:** the files are ready, but nothing has run on GitHub or the server yet. The owner does the steps in [Deploy](../deploy.md#set-up-once). Then Claude checks the CI run and the site, ticks the boxes in section 12 and marks F1.2 as done.
 
 ### Task A: `Money` (backend, OOP)
 

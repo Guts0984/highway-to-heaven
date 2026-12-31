@@ -1,0 +1,146 @@
+# Made for a shared server with 1 CPU core and 4 GB of memory.
+# Coolify sets SOURCE_COMMIT to the deployed commit and generates the SERVICE_ passwords.
+
+x-service: &service
+  restart: unless-stopped
+  init: true
+  # When the CPU is busy, the other sites on the server go first (the default is 1024).
+  cpu_shares: &cpu-shares 64
+  logging: &logging
+    driver: json-file
+    options: { max-size: 10m, max-file: '3' }
+
+x-one-time: &one-time
+  image: ghcr.io/guts0984/hth-api:${SOURCE_COMMIT}
+  restart: 'no'
+  init: true
+  cpu_shares: *cpu-shares
+  logging: *logging
+  mem_limit: 160m
+  memswap_limit: 160m
+  cpus: 0.5
+  environment:
+    DATABASE_URL: postgres://hth:${SERVICE_PASSWORD_POSTGRES}@postgres:5432/hth
+
+# The checks also cost CPU, so they are frequent only while a container starts.
+x-healthcheck: &healthcheck
+  interval: 30s
+  timeout: 10s
+  start_period: 90s
+  start_interval: 3s
+
+services:
+  postgres:
+    <<: *service
+    mem_limit: 256m
+    memswap_limit: 256m
+    cpus: 0.5
+    healthcheck: *healthcheck
+    environment:
+      POSTGRES_USER: hth
+      POSTGRES_PASSWORD: ${SERVICE_PASSWORD_POSTGRES}
+      POSTGRES_DB: hth
+    command: ['postgres', '-c', 'shared_buffers=64MB']
+    volumes: ['postgres-data:/var/lib/postgresql']
+
+  postgres-backup:
+    <<: *service
+    image: postgres:18-alpine
+    mem_limit: 64m
+    memswap_limit: 64m
+    cpus: 0.2
+    depends_on:
+      postgres: { condition: service_healthy }
+    environment:
+      PGHOST: postgres
+      PGUSER: hth
+      PGPASSWORD: ${SERVICE_PASSWORD_POSTGRES}
+      PGDATABASE: hth
+    volumes: ['postgres-backups:/backups']
+    # One copy per day (UTC). Old copies go only after a new one succeeds.
+    command:
+      - sh
+      - -c
+      - |
+        while true; do
+          copy=/backups/hth-$$(date +%F).dump
+          if [ ! -f "$$copy" ]; then
+            pg_dump --format=custom --file="$$copy.part" &&
+              mv "$$copy.part" "$$copy" &&
+              echo "Saved $$copy" &&
+              find /backups -name 'hth-*.dump' -mtime +6 -delete
+          fi
+          sleep 600
+        done
+
+  redis:
+    <<: *service
+    mem_limit: 64m
+    memswap_limit: 64m
+    cpus: 0.1
+    healthcheck: *healthcheck
+
+  minio:
+    <<: *service
+    mem_limit: 160m
+    memswap_limit: 160m
+    cpus: 0.1
+    environment:
+      MINIO_ROOT_USER: hth
+      MINIO_ROOT_PASSWORD: ${SERVICE_PASSWORD_MINIO}
+    volumes: ['minio-data:/data']
+
+  mailpit:
+    <<: *service
+    mem_limit: 48m
+    memswap_limit: 48m
+    cpus: 0.1
+
+  migrate:
+    <<: *one-time
+    command: ['node', 'node_modules/@hth/backend-core/dist/database/migrate.js']
+
+  seed:
+    <<: *one-time
+    command: ['node', 'node_modules/@hth/backend-core/dist/database/seed.js']
+
+  api-1: &api
+    <<: *service
+    image: ghcr.io/guts0984/hth-api:${SOURCE_COMMIT}
+    mem_limit: 160m
+    memswap_limit: 160m
+    cpus: 0.3
+    healthcheck: *healthcheck
+    environment: &backend
+      DATABASE_URL: postgres://hth:${SERVICE_PASSWORD_POSTGRES}@postgres:5432/hth
+      REDIS_URL: redis://redis:6379
+
+  api-2: *api
+
+  worker:
+    <<: *service
+    image: ghcr.io/guts0984/hth-worker:${SOURCE_COMMIT}
+    mem_limit: 160m
+    memswap_limit: 160m
+    cpus: 0.3
+    environment: *backend
+
+  web:
+    <<: *service
+    image: ghcr.io/guts0984/hth-web:${SOURCE_COMMIT}
+    mem_limit: 224m
+    memswap_limit: 224m
+    cpus: 0.4
+    healthcheck: *healthcheck
+
+  nginx:
+    <<: *service
+    image: ghcr.io/guts0984/hth-nginx:${SOURCE_COMMIT}
+    mem_limit: 32m
+    memswap_limit: 32m
+    cpus: 0.1
+
+volumes:
+  postgres-data:
+  postgres-backups:
+  minio-data:

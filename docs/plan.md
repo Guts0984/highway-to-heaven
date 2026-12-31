@@ -21,12 +21,13 @@ Highway to Heaven (HTH) is a made-up airport. Its website sells tickets for many
 | What does each word mean?    | [Language]       |
 | How is the code split up?    | [Architecture]   |
 | What do we store?            | [Tables]         |
+| How does it get online?      | [Deploy]         |
 
 ## Where we are now
 
 [F1], setup and login, is being built. F1.1 is done: `docker compose up` starts an almost empty site at `http://localhost:8080`. The commands are in the [README](../README.md).
 
-**Next step:** F1.2, CI and the first deploy.
+**Next step:** finish F1.2, CI and the first deploy. The files are ready. The owner does the steps in [Deploy], then Claude checks the result.
 
 "F1.1" means feature 1, step 1. The steps are listed in each feature's plan.
 
@@ -42,6 +43,7 @@ Highway to Heaven (HTH) is a made-up airport. Its website sells tickets for many
 | [F6] | Check-in and boarding | F4         | To approve  |
 | [F7] | Waitlist              | F3, F4, F5 | To approve  |
 | [F8] | Support chat          | F1, F4     | To approve  |
+| [F9] | Load practice         | F1, F3     | To approve  |
 
 Status goes: To approve → Approved → In progress → Done.
 
@@ -55,8 +57,9 @@ Status goes: To approve → Approved → In progress → Done.
 - **F6:** Seats, QR boarding pass, gate scanner.
 - **F7:** Freed seats go to the next person in line.
 - **F8:** AI answers, a human takes over.
+- **F9:** Load tests, finding bottlenecks, one api copy against two.
 
-**Tier 2** starts when F1 to F8 are done, and gets its plans then: virtual queue, payouts and finance, lounges, parking, GraphQL, Grafana, real emails.
+**Tier 2** starts when F1 to F9 are done, and gets its plans then: virtual queue, payouts and finance, lounges, parking, GraphQL, Grafana, real emails.
 
 ## Working in steps
 
@@ -89,6 +92,7 @@ Again, until the feature is done
 [Language]: ubiquitous-language.md
 [Architecture]: architecture.md
 [Tables]: erd.md
+[Deploy]: deploy.md
 [F1]: plans/01-setup-and-login.md
 [F2]: plans/02-flights-and-board.md
 [F3]: plans/03-search-and-hold.md
@@ -97,3 +101,4 @@ Again, until the feature is done
 [F6]: plans/06-check-in-and-boarding.md
 [F7]: plans/07-waitlist.md
 [F8]: plans/08-support-chat.md
+[F9]: plans/09-load-practice.md

@@ -47,7 +47,7 @@ services:
     environment: *database
     volumes: *backend-core
 
-  api:
+  api-1: &api
     <<: [*api-image, *restart]
     environment:
       DATABASE_URL: postgres://hth:hth@postgres:5432/hth
@@ -56,6 +56,8 @@ services:
       - ./apps/api/src:/app/apps/api/src:ro
       - ./packages/backend-core/src:/app/packages/backend-core/src:ro
       - ./packages/contracts/src:/app/packages/contracts/src:ro
+
+  api-2: *api
 
   worker:
     <<: *restart

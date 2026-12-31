@@ -1,0 +1,5 @@
+# Coolify starts this file.
+include:
+  - path:
+      - compose.base.yaml
+      - compose.prod.yaml

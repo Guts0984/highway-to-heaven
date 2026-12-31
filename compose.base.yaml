@@ -31,9 +31,8 @@ services:
     depends_on:
       migrate: { condition: service_completed_successfully }
 
-  api:
-    deploy:
-      replicas: 2
+  # Two named services, because Coolify refuses replicas.
+  api-1: &api
     depends_on:
       seed: { condition: service_completed_successfully }
       redis: { condition: service_healthy }
@@ -49,6 +48,8 @@ services:
       timeout: 3s
       retries: 12
       start_period: 30s
+
+  api-2: *api
 
   worker:
     depends_on:
@@ -72,5 +73,6 @@ services:
   nginx:
     image: nginx:1.30-alpine
     depends_on:
-      api: { condition: service_healthy }
+      api-1: { condition: service_healthy }
+      api-2: { condition: service_healthy }
       web: { condition: service_healthy }

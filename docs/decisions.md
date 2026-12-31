@@ -136,7 +136,9 @@ One person can have several roles. Staff join by email invite only.
 - **Login:** Built by us for practice, not a ready library. 15-minute access token, refresh token stored hashed in Postgres
 - **Login safety:** Requests from other websites are refused. Demo accounts can't invite staff, change roles, change their login or open Bull Board. Details in [F1](plans/01-setup-and-login.md#6-login)
 - **Tests:** Vitest, real Postgres and Redis, Playwright
-- **Hosting:** Own server with Coolify, `hth.portfoliostore.net`, GitHub Actions. A deploy may take our site offline for a short time, but never the other sites on the server
+- **Hosting:** Own server with Coolify, `hth.portfoliostore.net`, GitHub Actions. A deploy may take our site offline for a short time, but never the other sites on the server. It has 1 CPU core and 4 GB of memory, so all our containers together may use at most about 1.3 GB. Every image is tagged with its commit, and Coolify deploys the images of the commit it is on. The steps are in [Deploy](deploy.md)
+- **Database copies:** one a day, the last 7 are kept, on the same server
+- **Load tests:** k6, free and in Docker. Only on the owner's computer, never on the server. Built last, in [F9](plans/09-load-practice.md)
 
 **Versions:** pinned to a major (`^16.0.0`), exact ones come from the lockfile. Drizzle is still 0.x, so it is pinned to a minor (`~0.45.0`).
 
