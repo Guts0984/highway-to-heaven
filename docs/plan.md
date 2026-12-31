@@ -27,7 +27,7 @@ Highway to Heaven (HTH) is a made-up airport. Its website sells tickets for many
 
 [F1], setup and login, is being built. F1.1 is done: `docker compose up` starts an almost empty site at `http://localhost:8080`. The commands are in the [README](../README.md).
 
-**Next step:** finish F1.2, CI and the first deploy. The files are ready. The owner does the steps in [Deploy], then Claude checks the result.
+**Next step:** finish F1.2, CI and the first deploy. The site is online at `https://hth.portfoliostore.net`. Only the first automatic deploy is left to check.
 
 "F1.1" means feature 1, step 1. The steps are listed in each feature's plan.
 

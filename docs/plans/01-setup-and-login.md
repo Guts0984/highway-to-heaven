@@ -207,7 +207,7 @@ A finished step gets **Done** at the end of its line.
 - **F1.10** Claude: hooks for format, forbidden imports, type check
 - **F1.11** Both: e2e test, review, deploy
 
-**What is left of F1.2:** the files are ready, but nothing has run on GitHub or the server yet. The owner does the steps in [Deploy](../deploy.md#set-up-once). Then Claude checks the CI run and the site, ticks the boxes in section 12 and marks F1.2 as done.
+**What is left of F1.2:** the site is online and was deployed by hand. Only the first automatic deploy is left. After it, Claude checks the CI run and the site, ticks the boxes in section 12 and marks F1.2 as done.
 
 ### Task A: `Money` (backend, OOP)
 

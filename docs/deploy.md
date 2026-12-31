@@ -39,7 +39,7 @@ Do the steps in this order. Never change anything that belongs to another site.
 
 - `free -h`: at least 1.5 GB under `available`.
 - `df -h /`: at least 10 GB free.
-- `uptime`: the last three numbers are mostly under 0.7 for each CPU core.
+- `vmstat 1 10`: the `id` column, the free part of the CPU, is mostly over 70.
 - `uname -m` says `x86_64`, and `docker compose version` is 2.25 or newer.
 - Open the other sites, so you know that they work now.
 - Make a snapshot of the server at your provider, if they offer it.
@@ -48,9 +48,9 @@ Do the steps in this order. Never change anything that belongs to another site.
 
 GitHub builds the images. The `deploy` job is skipped, because it is still switched off.
 
-**3. Make the images public**
+**3. Check that the images are public**
 
-On GitHub, open your profile → Packages. For `hth-api`, `hth-worker`, `hth-web` and `hth-nginx`: Package settings → Change visibility → Public. They contain only code that is already public.
+On GitHub, open your profile → Packages. `hth-api`, `hth-worker`, `hth-web` and `hth-nginx` must be public. If one is private: Package settings → Change visibility → Public. They contain only code that is already public.
 
 **4. Add the DNS record**
 
@@ -59,15 +59,15 @@ An `A` record for `hth.portfoliostore.net` with the server's IP.
 **5. Create the app in Coolify**
 
 - New project → New → Public repository → `https://github.com/Guts0984/highway-to-heaven`, branch `main`.
-- Build strategy: Compose. Base directory: `/`. Compose location: `/compose.coolify.yaml`.
-- Domains: only the service `nginx` gets one, `https://hth.portfoliostore.net`.
+- Build strategy: Compose. Base directory: `/`. Compose location: `/compose.coolify.yaml`. Never `/compose.yaml`: that one is for your computer and has no limits.
+- Domains: only the service `nginx` gets one, `https://hth.portfoliostore.net` with port `80`.
 - Advanced → Auto deploy: Manual deployments only. GitHub Actions starts the deploys.
-- Environment variables: nothing to fill in. Coolify makes the passwords for Postgres and MinIO. Don't change the Postgres one later, because the database keeps the first one.
+- Environment variables: nothing to fill in. If there is an empty `SOURCE_COMMIT`, delete it, because it would hide the real one. Coolify makes the passwords for Postgres and MinIO. Don't change the Postgres one later, because the database keeps the first one.
 - Press Deploy, then open the site.
 
 **6. Watch for 10 minutes**
 
-Run `free -h` and `uptime` again, and open the other sites. Go on only if everything looks fine.
+Run `free -h` and `vmstat 1 10` again, and open the other sites. Go on only if everything looks fine.
 
 **7. Let GitHub start deploys**
 
