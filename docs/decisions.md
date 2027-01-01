@@ -130,6 +130,7 @@ One person can have several roles. Staff join by email invite only.
 - **Modules:** Booking owns seat counts and the waitlist, Flights only plans and runs flights. See [Architecture](architecture.md#the-parts-of-the-business)
 - **Frontend:** Next.js 16, Feature-Sliced Design, TanStack Query, React Hook Form, Tailwind, next-intl
 - **API:** REST, client generated from OpenAPI
+- **Errors and logs:** Errors use Problem Details, a standard JSON format. Logs come from Nest's own logger: JSON on the server, readable text on your computer. Each request gets a trace ID from us, which the visitor sees in `X-Trace-Id`
 - **Data:** Postgres with Drizzle decides. Redis runs jobs, cache and live messages
 - **Files, email:** MinIO, Mailpit. MinIO no longer publishes its own free images, so we use the build from Chainguard, on one exact version, and it can't be reached from the internet
 - **AI:** Gemini free tier, then Ollama (local only), then a human
@@ -177,3 +178,4 @@ These are proposals. The plans assume them, but nobody has approved them yet. Ea
 - **A flight is delayed:** Check-in and cancellation times move with it. No cancelling after check-in
 - **Exact price factors and extras:** The numbers in [F3](plans/03-search-and-hold.md)
 - **Is the €50 fee per booking or per passenger?** Per booking
+- **How do we design the pages?** About 7 main passenger pages in Figma on the free plan: its AI draws one part at a time, the owner finishes it by hand. Claude builds the other pages and all staff pages straight in code. Everything uses shadcn/ui. The plan is [F10](plans/10-design.md)

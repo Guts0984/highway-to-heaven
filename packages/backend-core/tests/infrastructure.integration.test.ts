@@ -1,7 +1,7 @@
 import { sql } from 'drizzle-orm';
 import { afterAll, describe, expect, inject, it } from 'vitest';
-import { createDatabase } from './database/database.js';
-import { createRedis } from './redis/redis.js';
+import { createDatabase } from '../src/database/database.js';
+import { createRedis } from '../src/redis/redis.js';
 
 const { db, close } = createDatabase(inject('databaseUrl'));
 const redis = createRedis(inject('redisUrl'));

@@ -107,7 +107,7 @@ The exact steps are in [Deploy](../deploy.md#set-up-once).
 
 - **`env.ts`:** checks all settings at start.
 - **`DomainError` and one filter:** every error has the same format.
-- **Logs:** JSON, with a trace ID that follows a request into its jobs.
+- **Logs:** JSON on the server, readable text on your computer, with a trace ID that follows a request into its jobs.
 - **`/health`:** checks api, Postgres and Redis.
 - **Outbox and relay:** save a job in Postgres first, then send it to Redis.
 - **Email job:** sends through Mailpit. `email_log` prevents duplicates.
@@ -196,8 +196,8 @@ the old refresh cookie no longer works
 A finished step gets **Done** at the end of its line.
 
 - **F1.1** Claude: folders, Docker, hot reload, test setup. **Done**
-- **F1.2** Claude: CI and the first deploy of an almost empty app. **Started**
-- **F1.3** Claude: base, part 1: settings, errors, logs, health
+- **F1.2** Claude: CI and the first deploy of an almost empty app. **Done**
+- **F1.3** Claude: base, part 1: settings, errors, logs, health. **Done**
 - **F1.4** Claude: base, part 2: outbox, email job, audit log, rate limits
 - **F1.5** **Owner, task A:** `Money`
 - **F1.6** Claude: login backend, CSRF protection, invites, demo users, Bull Board
@@ -206,8 +206,6 @@ A finished step gets **Done** at the end of its line.
 - **F1.9** Claude: log out, verify email, reset password, accept invite, demo login buttons
 - **F1.10** Claude: hooks for format, forbidden imports, type check
 - **F1.11** Both: e2e test, review, deploy
-
-**What is left of F1.2:** the site is online and was deployed by hand. Only the first automatic deploy is left. After it, Claude checks the CI run and the site, ticks the boxes in section 12 and marks F1.2 as done.
 
 ### Task A: `Money` (backend, OOP)
 
@@ -254,6 +252,6 @@ The sign-up form shows the pattern.
 
 - [ ] A fresh clone starts with `docker compose up`
 - [x] Changing a file in web, api or worker shows up without a restart
-- [ ] A push to `main` is online without manual steps
+- [x] A push to `main` is online without manual steps
 - [ ] You can log in at `hth.portfoliostore.net`
 - [ ] The other sites on the server work as before

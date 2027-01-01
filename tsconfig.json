@@ -9,7 +9,7 @@
   "include": [
     "vitest.config.ts",
     "tests/**/*.ts",
-    "apps/*/src/**/*.test.ts",
-    "packages/*/src/**/*.test.ts"
+    "apps/*/tests/**/*.ts",
+    "packages/*/tests/**/*.ts"
   ]
 }

@@ -25,9 +25,11 @@ Highway to Heaven (HTH) is a made-up airport. Its website sells tickets for many
 
 ## Where we are now
 
-[F1], setup and login, is being built. F1.1 is done: `docker compose up` starts an almost empty site at `http://localhost:8080`. The commands are in the [README](../README.md).
+[F1], setup and login, is being built. F1.1 to F1.3 are done: `docker compose up` starts an almost empty site at `http://localhost:8080`, and every push to `main` goes online at `https://hth.portfoliostore.net`. The api has one error format, logs with trace IDs and a health check. The commands are in the [README](../README.md).
 
-**Next step:** finish F1.2, CI and the first deploy. The site is online at `https://hth.portfoliostore.net`. Only the first automatic deploy is left to check.
+**Next step:** F1.4, the second part of the base: outbox, email job, audit log, rate limits.
+
+**Later:** [F10], the design in Figma. The owner answers its open questions and approves it when we get there, before F1.7.
 
 "F1.1" means feature 1, step 1. The steps are listed in each feature's plan.
 
@@ -36,6 +38,7 @@ Highway to Heaven (HTH) is a made-up airport. Its website sells tickets for many
 | Plan | Feature               | Needs      | Status      |
 | ---- | --------------------- | ---------- | ----------- |
 | [F1] | Setup and login       | none       | In progress |
+| [F10] | Design              | none       | To approve  |
 | [F2] | Flights and board     | F1         | To approve  |
 | [F3] | Search and hold       | F2         | To approve  |
 | [F4] | Payment and ticket    | F3         | To approve  |
@@ -45,11 +48,14 @@ Highway to Heaven (HTH) is a made-up airport. Its website sells tickets for many
 | [F8] | Support chat          | F1, F4     | To approve  |
 | [F9] | Load practice         | F1, F3     | To approve  |
 
+The table is in building order. F10 was added later, so its number is high, but it is built during F1, before the first page.
+
 Status goes: To approve → Approved → In progress → Done.
 
 ### What each one gives
 
 - **F1:** Docker, deploy, outbox, emails, accounts and roles.
+- **F10:** The look of the site, made in Figma and built with shadcn/ui. Goes alongside F1, before its first page (F1.7).
 - **F2:** Schedules, flights, simulation clock, live board.
 - **F3:** Search, prices, seat map, 15-minute hold.
 - **F4:** Payment, booking, PDF ticket by email.
@@ -59,7 +65,7 @@ Status goes: To approve → Approved → In progress → Done.
 - **F8:** AI answers, a human takes over.
 - **F9:** Load tests, finding bottlenecks, one api copy against two.
 
-**Tier 2** starts when F1 to F9 are done, and gets its plans then: virtual queue, payouts and finance, lounges, parking, GraphQL, Grafana, real emails.
+**Tier 2** starts when F1 to F10 are done, and gets its plans then: virtual queue, payouts and finance, lounges, parking, GraphQL, Grafana, real emails.
 
 ## Working in steps
 
@@ -102,3 +108,4 @@ Again, until the feature is done
 [F7]: plans/07-waitlist.md
 [F8]: plans/08-support-chat.md
 [F9]: plans/09-load-practice.md
+[F10]: plans/10-design.md

@@ -91,4 +91,5 @@ The owner is here to practise, so we both write code. DDD, hexagonal, OOP and Ne
 - Name things with the words from `docs/ubiquitous-language.md`.
 - TypeScript 6, never 7. Pin dependencies to a major version (`^16.0.0`), and 0.x packages to a minor.
 - Read `process.env` only in each app's `env.ts`, validated with zod at startup.
-- Error codes, timers, limits, queue names and event names are named constants. Limits that may need tuning go in config.
+- Error codes live in `packages/contracts/src/errors.ts`, one line each with its HTTP status. Write them as plain text, `new DomainError('NOT_FOUND')`: TypeScript checks them.
+- Timers, limits, queue names and event names are named constants. Limits that may need tuning go in config.

@@ -1,5 +1,9 @@
-import { Module } from '@nestjs/common';
-import { RedisConnection } from './redis-connection.js';
+import { type ConnectionSettings, ConnectionsModule } from '@hth/backend-core';
+import { type DynamicModule, Module } from '@nestjs/common';
 
-@Module({ providers: [RedisConnection] })
-export class AppModule {}
+@Module({})
+export class AppModule {
+  static create(settings: ConnectionSettings): DynamicModule {
+    return { module: AppModule, imports: [ConnectionsModule.connect(settings)] };
+  }
+}

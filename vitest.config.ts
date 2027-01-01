@@ -2,7 +2,7 @@ import { fileURLToPath } from 'node:url';
 import { defineConfig } from 'vitest/config';
 
 const source = (path: string) => fileURLToPath(new URL(path, import.meta.url));
-const INTEGRATION_TESTS = '{apps,packages}/*/src/**/*.integration.test.ts';
+const INTEGRATION_TESTS = '{apps,packages}/*/tests/**/*.integration.test.ts';
 
 export default defineConfig({
   resolve: {
@@ -17,7 +17,7 @@ export default defineConfig({
         extends: true,
         test: {
           name: 'unit',
-          include: ['{apps,packages}/*/src/**/*.test.ts'],
+          include: ['{apps,packages}/*/tests/**/*.test.ts'],
           exclude: [INTEGRATION_TESTS],
         },
       },

@@ -1,5 +1,10 @@
-import { Module } from '@nestjs/common';
+import { type ConnectionSettings, ConnectionsModule } from '@hth/backend-core';
+import { type DynamicModule, Module } from '@nestjs/common';
 import { HealthModule } from './health/health.module.js';
 
-@Module({ imports: [HealthModule] })
-export class AppModule {}
+@Module({})
+export class AppModule {
+  static create(settings: ConnectionSettings): DynamicModule {
+    return { module: AppModule, imports: [ConnectionsModule.connect(settings), HealthModule] };
+  }
+}
