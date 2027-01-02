@@ -1,1 +1,20 @@
-{"version":"7","dialect":"postgresql","entries":[]}
+{
+  "version": "7",
+  "dialect": "postgresql",
+  "entries": [
+    {
+      "idx": 0,
+      "version": "7",
+      "when": 1798833460183,
+      "tag": "0000_outbox_email_log_audit_log",
+      "breakpoints": true
+    },
+    {
+      "idx": 1,
+      "version": "7",
+      "when": 1798885358295,
+      "tag": "0001_rename_outbox_to_job",
+      "breakpoints": true
+    }
+  ]
+}

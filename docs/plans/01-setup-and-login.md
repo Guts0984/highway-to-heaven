@@ -109,17 +109,19 @@ The exact steps are in [Deploy](../deploy.md#set-up-once).
 - **`DomainError` and one filter:** every error has the same format.
 - **Logs:** JSON on the server, readable text on your computer, with a trace ID that follows a request into its jobs.
 - **`/health`:** checks api, Postgres and Redis.
-- **Outbox and relay:** save a job in Postgres first, then send it to Redis.
+- **Job table:** save a job in Postgres first, then send it to Redis. Books call this pattern an "outbox".
 - **Email job:** sends through Mailpit. `email_log` prevents duplicates.
 - **Audit log:** records what staff change.
 - **Bull Board:** a page with all jobs and a retry button. Ops admins only.
 - **Rate limits:** in nginx and the api. The numbers are in [decisions](../decisions.md#limits).
 
-**How the outbox works**
+**How the job table works**
 
 - Each row has `sent_at` and `done_at`.
-- The relay sends new rows every second.
+- The worker sends new rows every second.
 - A row sent more than 5 minutes ago that still isn't done is sent again. It keeps the same job ID, so a job that still exists isn't duplicated.
+- Redis gets only the job's ID. The worker reads the rest from Postgres and erases it when the job is done, because it can hold an email address or a login link.
+- A job that fails is tried 5 times, then it waits in Bull Board.
 
 ## 6. Login
 
@@ -179,7 +181,7 @@ the old refresh cookie no longer works
 - `organization`, `membership`: who has which role where
 - `refresh_token`: only the hash, `family_id`, `used_at`
 - `email_token`: for verification, reset and invites. Only the hash, works once
-- `outbox`, `email_log`, `audit_log`: see section 5
+- `job`, `email_log`, `audit_log`: see section 5. They exist since F1.4. F1.6 links `audit_log.actor_id` to `user`
 
 ## 9. Pages
 
@@ -198,7 +200,7 @@ A finished step gets **Done** at the end of its line.
 - **F1.1** Claude: folders, Docker, hot reload, test setup. **Done**
 - **F1.2** Claude: CI and the first deploy of an almost empty app. **Done**
 - **F1.3** Claude: base, part 1: settings, errors, logs, health. **Done**
-- **F1.4** Claude: base, part 2: outbox, email job, audit log, rate limits
+- **F1.4** Claude: base, part 2: job table, email job, audit log, rate limits. **Done**
 - **F1.5** **Owner, task A:** `Money`
 - **F1.6** Claude: login backend, CSRF protection, invites, demo users, Bull Board
 - **F1.7** Claude: sign-up page, as the example form
@@ -206,6 +208,8 @@ A finished step gets **Done** at the end of its line.
 - **F1.9** Claude: log out, verify email, reset password, accept invite, demo login buttons
 - **F1.10** Claude: hooks for format, forbidden imports, type check
 - **F1.11** Both: e2e test, review, deploy
+
+**After F1.6, before F1.7:** Claude walks the owner through one email from start to finish, with a link to the exact line for each step: sign-up → `addJob` → `JobSender` → Redis → `JobPicker` → `SendEmailHandler` → Mailpit. The owner stopped the F1.4 review here, because nothing calls `addJob` before sign-up exists. Not reviewed yet: `email-texts.ts`, `email-sender.ts`, `smtp-email-sender.ts`, `notifications.module.ts`, `audit-log.ts`, `with-timeout.ts`, the rate limit files and the tests. Delete this note when it is done.
 
 ### Task A: `Money` (backend, OOP)
 

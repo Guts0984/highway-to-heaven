@@ -28,7 +28,7 @@ Step 1. api checks the hold and saves
 Step 2. api asks the stub to charge the card
         ↓
 Step 3. api saves booking, tickets, ledger
-        and outbox, all together
+        and jobs, all together
         ↓
 Passenger sees the booking code K7XQ2M
         ↓

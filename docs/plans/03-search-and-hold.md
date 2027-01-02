@@ -35,7 +35,7 @@ Everything happens in one database transaction:
 1. Check that sales are open and the price is still the one the passenger saw.
 2. Add the seats to `taken`, but only if they fit under `capacity`. Otherwise: `CABIN_SOLD_OUT`.
 3. Save each chosen seat. The database allows each seat once per flight. Otherwise: `SEAT_ALREADY_HELD`.
-4. Save the hold with `expires_at` and an outbox row for the timer.
+4. Save the hold with `expires_at` and a `job` row for the timer.
 
 All these tables belong to Booking. It asks Flights only for the flight's status and times, through its public interface.
 

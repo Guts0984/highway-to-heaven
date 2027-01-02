@@ -94,7 +94,7 @@ Between `application` and the outside world there is a **port**: an interface su
 ```text
 api saves the booking and a note "send email" in Postgres
         ↓
-relay turns the note into a job in Redis  ←───┐
+worker turns the note into a job in Redis ←───┐
         ↓                                     │
 was the email sent within 5 minutes?  ── no ──┘
         ↓ yes

@@ -1,5 +1,4 @@
-import { setTimeout as sleep } from 'node:timers/promises';
-import { DATABASE, type Database, REDIS, type Redis } from '@hth/backend-core';
+import { DATABASE, type Database, REDIS, type Redis, withTimeout } from '@hth/backend-core';
 import { Inject, Injectable } from '@nestjs/common';
 
 const CHECK_TIMEOUT_MS = 2000;
@@ -30,14 +29,9 @@ export class HealthService {
 
 async function askIfAlive(answer: Promise<unknown>): Promise<Status> {
   try {
-    await Promise.race([answer, failAfter(CHECK_TIMEOUT_MS)]);
+    await withTimeout(answer, CHECK_TIMEOUT_MS);
     return 'ok';
   } catch {
     return 'down';
   }
-}
-
-async function failAfter(milliseconds: number) {
-  await sleep(milliseconds);
-  throw new Error('No answer in time');
 }

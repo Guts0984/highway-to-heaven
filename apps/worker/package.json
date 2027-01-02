@@ -18,6 +18,8 @@
     "@hth/contracts": "workspace:*",
     "@nestjs/common": "^12.0.0",
     "@nestjs/core": "^12.0.0",
+    "bullmq": "^6.0.0",
+    "nodemailer": "^11.0.0",
     "reflect-metadata": "~0.2.0",
     "rxjs": "^7.0.0",
     "zod": "^4.0.0"
@@ -26,6 +28,7 @@
     "@hth/config": "workspace:*",
     "@nestjs/testing": "^12.0.0",
     "@types/node": "^24.0.0",
+    "@types/nodemailer": "^8.0.0",
     "concurrently": "^10.0.0",
     "eslint": "^10.0.0",
     "typescript": "^6.0.0"

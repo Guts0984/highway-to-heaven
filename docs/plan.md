@@ -25,9 +25,9 @@ Highway to Heaven (HTH) is a made-up airport. Its website sells tickets for many
 
 ## Where we are now
 
-[F1], setup and login, is being built. F1.1 to F1.3 are done: `docker compose up` starts an almost empty site at `http://localhost:8080`, and every push to `main` goes online at `https://hth.portfoliostore.net`. The api has one error format, logs with trace IDs and a health check. The commands are in the [README](../README.md).
+[F1], setup and login, is being built. F1.1 to F1.4 are done: `docker compose up` starts an almost empty site at `http://localhost:8080`, and every push to `main` goes online at `https://hth.portfoliostore.net`. The api has one error format, logs with trace IDs, a health check and rate limits. The worker sends emails through the `job` table, so no job is lost when Redis is. No page or endpoint uses the emails, limits or audit log yet: login in F1.6 is the first. The commands are in the [README](../README.md).
 
-**Next step:** F1.4, the second part of the base: outbox, email job, audit log, rate limits.
+**Next step:** F1.5, the owner's first task: the `Money` class.
 
 **Later:** [F10], the design in Figma. The owner answers its open questions and approves it when we get there, before F1.7.
 
@@ -54,9 +54,9 @@ Status goes: To approve → Approved → In progress → Done.
 
 ### What each one gives
 
-- **F1:** Docker, deploy, outbox, emails, accounts and roles.
+- **F1:** Docker, deploy, jobs, emails, accounts and roles.
 - **F10:** The look of the site, made in Figma and built with shadcn/ui. Goes alongside F1, before its first page (F1.7).
-- **F2:** Schedules, flights, simulation clock, live board.
+- **F2:** Schedules, flights, simulation clock, live board that also opens without internet.
 - **F3:** Search, prices, seat map, 15-minute hold.
 - **F4:** Payment, booking, PDF ticket by email.
 - **F5:** Refunds, airline cancellations, deleting an account.

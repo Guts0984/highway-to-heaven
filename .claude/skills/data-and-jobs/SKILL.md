@@ -1,12 +1,12 @@
 ---
 name: data-and-jobs
-description: Data rules for this project - Postgres vs Redis, outbox, BullMQ jobs, holds, ledger, money, time, caching. Load before touching tables, migrations, transactions, queues, job handlers, caches, prices or dates.
+description: Data rules for this project - Postgres vs Redis, job table, BullMQ jobs, holds, ledger, money, time, caching. Load before touching tables, migrations, transactions, queues, job handlers, caches, prices or dates.
 ---
 
 # Data and jobs
 
 - **Postgres decides, Redis only speeds up or delivers.** Wiping Redis loses no orders, money or queue positions.
-- Save every job to the outbox table in the same transaction as the business change.
+- Save every job to the `job` table in the same transaction as the business change.
 - Every job handler must be safe to run twice.
 - A hold is expired once `expires_at` has passed, even if its job never ran.
 - The ledger is append-only. Fix mistakes with a new row.

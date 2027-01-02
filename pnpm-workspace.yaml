@@ -2,6 +2,7 @@ packages:
   - apps/*
   - packages/*
 
-# esbuild works without its install script
+# Both work without their install scripts
 allowBuilds:
   esbuild: false
+  msgpackr-extract: false

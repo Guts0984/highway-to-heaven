@@ -123,7 +123,9 @@ services:
     mem_limit: 160m
     memswap_limit: 160m
     cpus: 0.3
-    environment: *backend
+    environment:
+      <<: *backend
+      SMTP_URL: smtp://mailpit:1025
 
   web:
     <<: *service

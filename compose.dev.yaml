@@ -67,6 +67,7 @@ services:
     environment:
       DATABASE_URL: postgres://hth:hth@postgres:5432/hth
       REDIS_URL: redis://redis:6379
+      SMTP_URL: smtp://mailpit:1025
     volumes:
       - ./apps/worker/src:/app/apps/worker/src:ro
       - ./packages/backend-core/src:/app/packages/backend-core/src:ro

@@ -75,7 +75,7 @@ boarding_pass  one for each ticket, after check-in
 
 **Used by every module**
 
-- `outbox`: work waiting for the worker.
+- `job`: work for the worker, waiting or done.
 - `audit_log`: what staff changed, and when.
 
 ## What the database itself refuses

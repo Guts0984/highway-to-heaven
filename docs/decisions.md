@@ -13,6 +13,7 @@ What the product does and what it's built with. Details of each feature are in i
 - Airlines create schedules. A nightly job creates the flights 30 days ahead.
 - A simulation clock moves flights through their statuses.
 - The live board is on the home page, and on a full-screen page for the screens inside the airport.
+- The home page board also opens without internet. It shows the last known flights and "Last refreshed: 18:32".
 
 **Seats and price**
 
@@ -132,6 +133,7 @@ One person can have several roles. Staff join by email invite only.
 - **API:** REST, client generated from OpenAPI
 - **Errors and logs:** Errors use Problem Details, a standard JSON format. Logs come from Nest's own logger: JSON on the server, readable text on your computer. Each request gets a trace ID from us, which the visitor sees in `X-Trace-Id`
 - **Data:** Postgres with Drizzle decides. Redis runs jobs, cache and live messages
+- **Jobs:** BullMQ, one queue for all jobs, 5 tries each. Redis gets only a job's ID, never its data, so Bull Board can't show email addresses or login links
 - **Files, email:** MinIO, Mailpit. MinIO no longer publishes its own free images, so we use the build from Chainguard, on one exact version, and it can't be reached from the internet
 - **AI:** Gemini free tier, then Ollama (local only), then a human
 - **Login:** Built by us for practice, not a ready library. 15-minute access token, refresh token stored hashed in Postgres
@@ -147,8 +149,8 @@ One person can have several roles. Staff join by email invite only.
 
 How often someone may do something before we refuse:
 
-- **Any request (nginx):** 20 per second per IP, short bursts allowed
-- **Login:** 5 failed per 15 minutes per email + IP
+- **Any request (nginx):** 20 per second per IP, bursts of up to 60 more
+- **Login:** 5 failed per 15 minutes per email + IP. A login that works starts the count again
 - **Sign-up:** 5 per hour per IP
 - **Password reset:** 3 per hour per email
 - **Search:** 60 per minute per IP

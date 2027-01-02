@@ -5,5 +5,6 @@ export const env = z
     NODE_ENV: z.enum(['development', 'production']).default('development'),
     DATABASE_URL: z.url(),
     REDIS_URL: z.url(),
+    SMTP_URL: z.url(),
   })
   .parse(process.env);

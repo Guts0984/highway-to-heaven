@@ -69,7 +69,7 @@ If the worker was off for an hour, the clock catches up one status at a time, so
 - **Two people change a flight at once:** The second gets "This flight was just changed" and sees the new state
 - **Status jump that isn't allowed:** `409 INVALID_STATUS_CHANGE`
 - **Two workers run the clock:** Rows are locked, each flight is handled once
-- **Browser loses its connection:** It reloads the board when it reconnects
+- **Browser loses its connection:** The last flights stay on screen with "Last refreshed: 18:32". It reloads the board when it reconnects. See [section 9](#the-board-without-internet)
 
 Cancelling a flight only changes its status here. Refunds come in F5.
 
@@ -108,6 +108,26 @@ The airport info has no table. It is a text file in English and Ukrainian that b
 - **Staff: schedules:** List and form
 - **Staff: flights:** Today's flights with gate, delay and status
 
+### The board without internet
+
+The home page board also opens with no internet, and shows the last flights this browser saw.
+
+```text
+Anna opens the board at 18:32      →  the browser keeps a copy
+        ↓
+She loses the internet and opens it again
+        ↓
+She sees the copy, with "Last refreshed: 18:32"
+        ↓
+The internet is back               →  the board reloads, the note goes away
+```
+
+- The time is the last moment the board was surely up to date, in HTH local time. If that was another day, the date is shown too.
+- The same happens when our api is down.
+- Someone who has never opened the board online gets the browser's usual error.
+- It uses a **service worker**: a small script the browser keeps, which can answer when the network can't.
+- The script always asks the network first, and handles only the board and the files it needs. Everything else, such as login, the staff area and `/api/health`, goes past it. An old or broken script must never break the rest of the site.
+
 ## 10. Who builds what, in order
 
 A finished step gets **Done** at the end of its line.
@@ -119,7 +139,8 @@ A finished step gets **Done** at the end of its line.
 - **F2.5** Claude: staff pages, airport info
 - **F2.6** **Owner, task B:** live board
 - **F2.7** Claude: airport screen, reusing the live board
-- **F2.8** Both: e2e test, review, deploy
+- **F2.8** Claude: the board without internet
+- **F2.9** Both: e2e test, review, deploy
 
 ### Task A: flight status rules (backend, business rules)
 
@@ -152,9 +173,12 @@ A table with time, city, flight number, gate and status. Switch between departur
 
 - Staff change a gate, and a second browser sees it without reloading
 - The airport screen switches to arrivals by itself
+- Open the board, go offline, open it again: the same flights, with the time they were last refreshed
+- Back online: the board is fresh, and the note is gone
 
 ## 12. Done when
 
 - [ ] The board changes by itself while you watch
 - [ ] A change made on one api copy reaches browsers on the other
 - [ ] The board works in English and Ukrainian, with HTH local times
+- [ ] The board opens without internet and says when it was last refreshed
